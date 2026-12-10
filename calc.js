@@ -118,7 +118,9 @@
     if (date.getDay() === 0) sun += share(first);
     if (second > 0 && next.getDay() === 6) sat += share(second);
     if (second > 0 && next.getDay() === 0) sun += share(second);
-    return { paid: paid, presence: s.len, night: s.night, sat: sat, sun: sun, weekendStart: isWeekend(date) };
+    // 300 Kč «Směna So-Ne» — тільки за зміну, яка повністю на суботі / неділі (звірено з пасхами 09 і 10/2026)
+    const fullWeekend = isWeekend(date) && (second <= 0 || isWeekend(next));
+    return { paid: paid, presence: s.len, night: s.night, sat: sat, sun: sun, weekendStart: fullWeekend };
   }
 
   function emptyHours() {

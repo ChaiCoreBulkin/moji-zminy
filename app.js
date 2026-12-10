@@ -304,7 +304,7 @@
       '<p class="muted">Остання копія: ' + (last ? new Date(last).toLocaleDateString('uk-UA') : 'ще не було') + '</p>' +
       '<button class="btn block" data-act="export">Зберегти копію</button>' +
       '<button class="btn ghost block" data-act="import">Відновити з копії</button></div>';
-    h += '<p class="help" style="text-align:center">Мої зміни · v1</p>';
+    h += '<p class="help" style="text-align:center">Мої зміни · v2</p>';
     return h;
   }
 
