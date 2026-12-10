@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мої зміни</title>
+  <meta name="theme-color" content="#111418">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Мої зміни">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1 id="title">Мої зміни</h1></header>
+  <main id="view"></main>
+
+  <nav class="tabs">
+    <button data-tab="home"><span>🏠</span>Головна</button>
+    <button data-tab="cal"><span>📅</span>Календар</button>
+    <button data-tab="month"><span>🧾</span>Місяць</button>
+    <button data-tab="hist"><span>📈</span>Історія</button>
+    <button data-tab="set"><span>⚙️</span>Налаштування</button>
+  </nav>
+
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-box">
+      <h2 id="sheet-title"></h2>
+      <div id="sheet-types" class="type-grid"></div>
+      <label class="toggle"><input type="checkbox" id="sheet-ot"> Понаднормова зміна (přesčas)</label>
+      <div class="sheet-actions">
+        <button id="sheet-reset" class="btn ghost">Як у графіку</button>
+        <button id="sheet-close" class="btn">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
