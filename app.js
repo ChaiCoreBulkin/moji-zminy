@@ -305,7 +305,8 @@
       '<p class="muted">Остання копія: ' + (last ? new Date(last).toLocaleDateString('uk-UA') : 'ще не було') + '</p>' +
       '<button class="btn block" data-act="export">Зберегти копію</button>' +
       '<button class="btn ghost block" data-act="import">Відновити з копії</button></div>';
-    h += '<p class="help" style="text-align:center">Мої зміни · v4</p>';
+    h += '<div class="card"><h3>Оновлення</h3><p class="muted">Версія: <b>v5</b>. Якщо в новій версії щось не з’явилось — натисни кнопку. Твої дані не зникнуть.</p>' +
+      '<button class="btn ghost block" data-act="update">Оновити додаток</button></div>';
     return h;
   }
 
@@ -343,6 +344,18 @@
     } catch (e) { alert('Не вдалося прочитати файл копії: ' + e.message); }
   });
 
+  // Примусове оновлення: прибрати старий кеш і service worker (дані в localStorage не чіпаємо).
+  async function forceUpdate() {
+    try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+      if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); }
+    } catch (e) { /* все одно перезавантажуємо */ }
+    location.replace(location.pathname + '?v=' + Date.now());
+  }
+
   // ---------- події ----------
   function bind() {
     const v = $('#view');
@@ -354,6 +367,7 @@
     }));
     v.querySelectorAll('[data-act="export"]').forEach((b) => b.addEventListener('click', exportBackup));
     v.querySelectorAll('[data-act="import"]').forEach((b) => b.addEventListener('click', () => $('#import-file').click()));
+    v.querySelectorAll('[data-act="update"]').forEach((b) => b.addEventListener('click', forceUpdate));
     v.querySelectorAll('input[data-path]').forEach((inp) => inp.addEventListener('change', () => {
       const val = inp.dataset.kind === 'text' ? inp.value.trim() : num(inp.value);
       setPath(data.settings, inp.dataset.path, val); save();
@@ -367,5 +381,13 @@
   }
 
   render();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then((reg) => reg.update()).catch(() => {});
+    // коли нова версія взяла керування — перезавантажити один раз
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloaded) return; reloaded = true; location.reload();
+    });
+  }
 })();
