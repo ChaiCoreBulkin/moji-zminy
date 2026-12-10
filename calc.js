@@ -33,6 +33,7 @@
       d12: { start: 6, len: 12, brk: 1, night: 0 },
       n12: { start: 18, len: 12, brk: 1, night: 7 },
       d8: { start: 6, len: 8, brk: 0.5, night: 0 },
+      a8: { start: 14, len: 8, brk: 0.5, night: 0 },
       n8: { start: 22, len: 8, brk: 0.5, night: 7.5 }
     },
     vacHours: 11,       // скільки годин оплачується за день відпустки
@@ -47,14 +48,15 @@
   const TYPES = {
     d12: { name: 'День 12 год', short: 'Д', kind: 'shift' },
     n12: { name: 'Ніч 12 год', short: 'Н', kind: 'shift' },
-    d8: { name: 'День 8 год', short: 'Д8', kind: 'shift' },
-    n8: { name: 'Ніч 8 год', short: 'Н8', kind: 'shift' },
+    d8: { name: 'Ранок 8 год (6–14)', short: 'Р8', kind: 'shift' },
+    a8: { name: 'Обід 8 год (14–22)', short: 'О8', kind: 'shift' },
+    n8: { name: 'Ніч 8 год (22–6)', short: 'Н8', kind: 'shift' },
     vac: { name: 'Відпустка', short: 'В', kind: 'vac' },
     hol: { name: 'Свято / простій', short: 'С', kind: 'hol' },
     off: { name: 'Вихідний', short: '', kind: 'off' }
   };
 
-  const PATTERN_CODES = { 'Д': 'd12', 'Н': 'n12', 'д': 'd8', 'н': 'n8', '-': 'off', 'В': 'off' };
+  const PATTERN_CODES = { 'Д': 'd12', 'Н': 'n12', 'р': 'd8', 'д': 'd8', 'о': 'a8', 'н': 'n8', '-': 'off', 'В': 'off' };
 
   function isObj(v) { return v && typeof v === 'object' && !Array.isArray(v); }
   function deepMerge(base, over) {

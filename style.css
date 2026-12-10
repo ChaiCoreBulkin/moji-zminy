@@ -57,6 +57,7 @@ main { padding: 12px 12px 24px; max-width: 640px; margin: 0 auto; }
 .cal .d .s { font-size: 11px; font-weight: 700; min-height: 14px; }
 .cal .d.today { border-color: var(--accent); }
 .cal .d.t-d12, .cal .d.t-d8 { background: #3a3218; color: var(--day); }
+.cal .d.t-a8 { background: #3a2a18; color: #ffa95e; }
 .cal .d.t-n12, .cal .d.t-n8 { background: #22264a; color: #aab3ff; }
 .cal .d.t-vac { background: #15372a; color: var(--vac); }
 .cal .d.t-hol { background: #3d1f2c; color: var(--hol); }

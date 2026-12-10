@@ -142,7 +142,7 @@
         '</span><span class="s">' + (C.TYPES[x.e.t] ? C.TYPES[x.e.t].short : '') + '</span></div>';
     });
     h += '</div>';
-    h += '<div class="legend"><span><i style="background:var(--day)"></i>Д — день</span><span><i style="background:var(--night)"></i>Н — ніч</span>' +
+    h += '<div class="legend"><span><i style="background:var(--day)"></i>Д — день</span><span><i style="background:var(--night)"></i>Н — ніч</span><span>Р8 / О8 / Н8 — 8 год: ранок / обід / ніч</span>' +
       '<span><i style="background:var(--vac)"></i>В — відпустка</span><span><i style="background:var(--hol)"></i>С — свято / простій</span>' +
       '<span><b style="color:var(--ot)">+</b> понаднормова</span><span>• змінено вручну</span></div>';
     h += '<div class="card" style="margin-top:12px"><div class="row"><div class="l">Години за місяць</div><div class="r">' + hrs(r.plannedHours) + ' год</div></div>' +
@@ -282,11 +282,11 @@
     h += '<div class="card"><h3>Графік</h3>' +
       f('schedule.start', 'Перший день схеми', 'з цього дня починається схема нижче', 'date') +
       '<div class="field col"><label>Схема днів</label><input class="wide" type="text" data-path="schedule.pattern" data-kind="text" value="' + esc(data.settings.schedule.pattern) + '" autocapitalize="off" autocorrect="off" spellcheck="false"></div>' +
-      '<p class="help">Д — денна 12 год, Н — нічна 12 год, д / н — денна / нічна 8 год, «-» — вихідний. Схема повторюється по колу. ' +
+      '<p class="help">Д — денна 12 год, Н — нічна 12 год; 8 год: р — ранок 6–14, о — обід 14–22, н — ніч 22–6; «-» — вихідний. Схема повторюється по колу. ' +
       'За замовчуванням: 2-2-3 / 2-2-3 з чергуванням день / ніч (28 днів). Якщо у тебе інакше — виправ.</p></div>';
 
     h += '<div class="card"><h3>Зміни</h3>';
-    [['d12', 'Денна 12 год'], ['n12', 'Нічна 12 год'], ['d8', 'Денна 8 год'], ['n8', 'Нічна 8 год']].forEach(([k, n]) => {
+    [['d12', 'Денна 12 год'], ['n12', 'Нічна 12 год'], ['d8', 'Ранкова 8 год'], ['a8', 'Обідня 8 год'], ['n8', 'Нічна 8 год']].forEach(([k, n]) => {
       h += f('shifts.' + k + '.start', n + ': початок, год', 'напр. 6 або 18') +
         f('shifts.' + k + '.brk', n + ': неоплачені обіди, год', '') +
         f('shifts.' + k + '.night', n + ': нічних годин', 'за які доплата за ніч');
@@ -305,7 +305,7 @@
       '<p class="muted">Остання копія: ' + (last ? new Date(last).toLocaleDateString('uk-UA') : 'ще не було') + '</p>' +
       '<button class="btn block" data-act="export">Зберегти копію</button>' +
       '<button class="btn ghost block" data-act="import">Відновити з копії</button></div>';
-    h += '<p class="help" style="text-align:center">Мої зміни · v3</p>';
+    h += '<p class="help" style="text-align:center">Мої зміни · v4</p>';
     return h;
   }
 
