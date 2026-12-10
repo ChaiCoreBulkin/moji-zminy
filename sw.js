@@ -1,5 +1,5 @@
 // Офлайн-кеш «Мої зміни». При оновленні файлів — збільш номер версії.
-const CACHE = 'moji-zminy-v2';
+const CACHE = 'moji-zminy-v3';
 const FILES = ['./', 'index.html', 'style.css', 'calc.js', 'app.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 

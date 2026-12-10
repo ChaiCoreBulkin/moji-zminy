@@ -235,6 +235,7 @@
     let h = '<div class="card"><h3>По місяцях</h3>';
     list.forEach(([yy, mm]) => {
       const r = C.computeMonth(data, yy, mm, null);
+      if (!r.hours.shifts && !r.hours.vacDays && !r.hours.holDays) return; // порожній місяць не показуємо
       h += '<div class="row hist-item" data-open="' + yy + '-' + mm + '"><div class="l"><b>' + MONTHS[mm] + ' ' + yy + '</b>' +
         '<span class="cz">' + hrs(r.plannedHours) + ' год · ' + r.hours.shifts + ' змін · brutto ' + kc(r.full.gross) + '</span></div>' +
         '<div class="r good">' + kc(r.full.card) + '</div></div>';
@@ -304,7 +305,7 @@
       '<p class="muted">Остання копія: ' + (last ? new Date(last).toLocaleDateString('uk-UA') : 'ще не було') + '</p>' +
       '<button class="btn block" data-act="export">Зберегти копію</button>' +
       '<button class="btn ghost block" data-act="import">Відновити з копії</button></div>';
-    h += '<p class="help" style="text-align:center">Мої зміни · v2</p>';
+    h += '<p class="help" style="text-align:center">Мої зміни · v3</p>';
     return h;
   }
 
